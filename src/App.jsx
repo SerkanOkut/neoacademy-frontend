@@ -1,35 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { HomePage } from "./pages/HomePage";
+import { LoginPage } from "./pages/LoginPage";
+import { PaymentPage } from "./pages/PaymentPage";
+import { RegisterPage } from "./pages/RegisterPage";
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div >
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <BrowserRouter>
+      <div className="min-h-screen bg-slate-900 text-white">
+        
+        {/* Üst Menü */}
+        <header className="border-b border-slate-700">
+          <nav className="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
+            <span className="font-bold text-xl">FestAkademi</span>
+            <div className="flex gap-4 text-sm">
+              <Link to="/" className="hover:text-sky-400">Anasayfa</Link>
+              <Link to="/login" className="hover:text-sky-400">Giriş</Link>
+              <Link to="/payment" className="hover:text-sky-400">Ödeme</Link>
+               <Link to="/register" className="hover:text-sky-400">kayıt ol</Link>
+            </div>
+          </nav>
+        </header>
+
+        {/* Sayfa İçeriği */}
+        <main className="max-w-5xl mx-auto px-4 py-8">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/payment" element={<PaymentPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Routes>
+        </main>
+
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p >
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
